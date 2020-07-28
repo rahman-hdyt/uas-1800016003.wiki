@@ -143,6 +143,37 @@ Hasilnya :
 
 
 # Membuat BackEnd
+Kita akan membuat rest-api menggunakan CI3 karena ini juga diperbolehkan oleh yang terhormat bapak Arif Rahman
+
+![image](https://user-images.githubusercontent.com/62318109/88658832-466c6180-d0fe-11ea-8f43-4ee86f101e5d.png)
+
+REST, singkatan bahasa Inggris dari Representational State Transfer, adalah suatu gaya arsitektur perangkat lunak untuk untuk pendistibusian sistem hipermedia seperti www. Pada arsitektur REST, REST server menyediakan resources (sumber daya/data) dan REST client mengakses dan menampilkan resource tersebut untuk penggunaan selanjutnya.
+
+### Persiapan
+Dalam pembuatan Rest API server ini diperlukan :
+
+1. Webserver seperti Xampp, Wampp, atau lainnya.
+2. Codeigniter dan library REST server. Untuk CI dan library Rest server dapat diunduh di  https://github.com/ardisaurus/ci-restserver.
+
+
+### Langkah : 
+1. Konfigurasi database
+Buat database baru dengan nama "buku-alamat".
+
+![image](https://user-images.githubusercontent.com/62318109/88659385-2c7f4e80-d0ff-11ea-96e2-0b29a93a5e6a.png)
+
+Buat tabel dengan nama alamat, lalu berikan 1 data contoh. Strukturnya sebagai berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88659475-4de03a80-d0ff-11ea-9a67-fbc677a5796f.png)
+
+2. Buka database.php pada rest-api/application/config, lalu sesuaikan nama database yang telah dibuat.
+
+![image](https://user-images.githubusercontent.com/62318109/88659589-7ff19c80-d0ff-11ea-8cc5-b998aa8e8f2c.png)
+
+3. Ada beberapa metode yang akan diterapkan ke dalam controller. Metode GET menyediakan akses baca pada sumber daya yang disediakan oleh REST API. Sebelum membaca data dari database, fungsi GET yang akan dibuat terlebih dahulu memeriksa apakah terdapat property id pada address bar sehingga data yang ditampilkan dapat di seleksi berdasarkan id atau ditampilkan semua. Buat file php baru di di rest-api/application/controller dengan nama Api.php. Metode POST digunakan untuk mengirimkan data baru dari client ke server REST API. Metode PUT digunakan untuk memperbarui data yang telah ada di server REST API. 
+
+![image](https://user-images.githubusercontent.com/62318109/88660071-41a8ad00-d100-11ea-9ff0-aad91b26db71.png)
+
 
 
 
