@@ -237,10 +237,68 @@ code <input matInput  [(ngModel)]="data.nama"> terhubung dengan database yang di
 
 Tambahkan juga pada bagian imports:[...]
 
-10. Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data.
+10. Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data. Buka buku-alamat.component.ts lalu tambahkan fungsi berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88666461-4a05e580-d10a-11ea-91e2-218a9c50ed4e.png)
+
+7. Selanjutnya kita akan menampilkan detail data yang tersimpan.Pertama sesuaiakan trigger pada tombol yang membuka dialog detail data pada file buku-alamat.component.html
+
+![image](https://user-images.githubusercontent.com/62318109/88666627-8a656380-d10a-11ea-8059-a041db9d50de.png)
+
+8. Buka file buku-alamat.component.ts, lalu masukkan fungsi berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88666873-d87a6700-d10a-11ea-9c20-4b962b172980.png)
+
+9. Buka file detail-alamat.component.ts, lalu update menjadi seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88666989-0069ca80-d10b-11ea-91c4-a201a9d491cd.png)
+
+Object data : any merupakan variabel yang dapat dibaca pada komponen HTML.
+
+10. Buka file detail-alamat.component.html dan sesuaikan kode menjadi seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88667086-1bd4d580-d10b-11ea-9d5e-97021c0a4966.png)
+
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+11. Memperbarui data menggunakan desain UI yang sama dengan fungsi penambahan data. Buka buku-alamat.component.ts lalu tambahkan fungsi berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88667472-9dc4fe80-d10b-11ea-8b01-f246af108084.png)
+
+12. Update file tambah-alamat.component.ts menjadi : 
+
+![image](https://user-images.githubusercontent.com/62318109/88667573-c1884480-d10b-11ea-9a90-ae40cef3c79b.png)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file buku-alamat.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada.
+
+13. Menghapus Data. Buka buku-alamat.comonent.ts lalu tambahkan fungsi berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88667782-044a1c80-d10c-11ea-98ea-ce265a11d582.png)
+
+14. Pengujian.
+![image](https://user-images.githubusercontent.com/62318109/88667933-2ba0e980-d10c-11ea-9b7c-56d779250a8b.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88667956-33608e00-d10c-11ea-837d-aa1dfb5b1cab.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88667980-3bb8c900-d10c-11ea-9bed-4398946566ee.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88668024-4a9f7b80-d10c-11ea-84b0-c199f18d93a6.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88668043-512df300-d10c-11ea-9243-4f2665bb0b96.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88668087-5d19b500-d10c-11ea-8b2f-db5206b16dae.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88668119-67d44a00-d10c-11ea-9561-8b0a1e6d9d12.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88668143-6f93ee80-d10c-11ea-9a77-7d6fff244f24.png)
+
+![image](https://user-images.githubusercontent.com/62318109/88668171-77ec2980-d10c-11ea-96fa-afd4d86e4dd3.png)
+
+15. Untuk validasi login tidak bisa saya buat dikarenakan keterbatasan pengetahuan ilmu dan waktu.
 
 
-7. 
+# JAZAKUMULLAHU KHAIRAN
+
 
 
 
