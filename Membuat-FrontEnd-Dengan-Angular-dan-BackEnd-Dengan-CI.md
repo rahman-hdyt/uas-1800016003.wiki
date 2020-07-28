@@ -46,7 +46,7 @@ ketika project dijalankan, akan diarahkan ke halaman login (*lihat path). router
 
 ![image](https://user-images.githubusercontent.com/62318109/88644535-4879f480-d0ed-11ea-84ce-2ac8cec37bdc.png)
 
-# Ingat jangan lupa berikan import FormsModule pada app.module.ts agar [(ngModel)] dapat berjalan.
+### Ingat jangan lupa berikan import FormsModule pada app.module.ts agar [(ngModel)] dapat berjalan.
 
 12. Buka login.component.ts lalu sesuaikan code nya seperti berikut : 
 
@@ -73,6 +73,9 @@ Untuk Username yang telah diatur adalah rhidayat@gmail.com dengan password '1234
 Tampilan ketika login berhasil : 
 
 ![image](https://user-images.githubusercontent.com/62318109/88646062-fdf97780-d0ee-11ea-88b8-be1cc20c5f05.png)
+
+# Membuat BackEnd
+
 
 
 
