@@ -156,7 +156,7 @@ Dalam pembuatan Rest API server ini diperlukan :
 2. Codeigniter dan library REST server. Untuk CI dan library Rest server dapat diunduh di  https://github.com/ardisaurus/ci-restserver.
 
 
-### Langkah : 
+Langkah : 
 1. Konfigurasi database
 Buat database baru dengan nama "buku-alamat".
 
@@ -170,9 +170,80 @@ Buat tabel dengan nama alamat, lalu berikan 1 data contoh. Strukturnya sebagai b
 
 ![image](https://user-images.githubusercontent.com/62318109/88659589-7ff19c80-d0ff-11ea-8cc5-b998aa8e8f2c.png)
 
-3. Ada beberapa metode yang akan diterapkan ke dalam controller. Metode GET menyediakan akses baca pada sumber daya yang disediakan oleh REST API. Sebelum membaca data dari database, fungsi GET yang akan dibuat terlebih dahulu memeriksa apakah terdapat property id pada address bar sehingga data yang ditampilkan dapat di seleksi berdasarkan id atau ditampilkan semua. Buat file php baru di di rest-api/application/controller dengan nama Api.php. Metode POST digunakan untuk mengirimkan data baru dari client ke server REST API. Metode PUT digunakan untuk memperbarui data yang telah ada di server REST API. 
+3. Ada beberapa metode yang akan diterapkan ke dalam controller. Metode GET menyediakan akses baca pada sumber daya yang disediakan oleh REST API. Sebelum membaca data dari database, fungsi GET yang akan dibuat terlebih dahulu memeriksa apakah terdapat property id pada address bar sehingga data yang ditampilkan dapat di seleksi berdasarkan id atau ditampilkan semua. Buat file php baru di di rest-api/application/controller dengan nama Api.php. Metode POST digunakan untuk mengirimkan data baru dari client ke server REST API. Metode PUT digunakan untuk memperbarui data yang telah ada di server REST API. Metode DELETE digunakan untuk menghapus data yang telah ada di server REST API.  
 
 ![image](https://user-images.githubusercontent.com/62318109/88660071-41a8ad00-d100-11ea-9ff0-aad91b26db71.png)
+
+### Mengkonfogurasi Project Angular dengan Rest-Api
+1. Import modul HTTP pada app.module.ts 
+
+![image](https://user-images.githubusercontent.com/62318109/88662552-4e2f0480-d104-11ea-832e-4ecfc61340bc.png)
+
+2. Buat api.service.ts sebagai media penghubung frontend dan backend. Buka cmd lalu masukkan perintah "ng g service api". Lalu sesuaikan codenya seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88662895-d9a89580-d104-11ea-958e-c386ac742b9c.png)
+
+import HTTP sebagai jalur penghubung, kemudian apiUrl:any='http://localhost/rest-api/index.php/api/'; sebagai penunjuk letak rest-api yang telah dibuat.
+
+3. Buka buku-alamat.component.ts lalu import ApiService, lalu tambahkan fungsi getdata() agar data pada database dapat terekam.
+
+![image](https://user-images.githubusercontent.com/62318109/88663251-79feba00-d105-11ea-9f79-ea1549290dd9.png)
+
+4. Lakukan pengujian pada browser dengan mengklik kanan, inspect, lalu masuk ke network. refresh kembali project dan lihat apakah data berhasil ditampilkan. 
+
+![image](https://user-images.githubusercontent.com/62318109/88663405-bf22ec00-d105-11ea-9943-e3f6dee04ad9.png)
+
+5. Data sudah terekam namun belum tampil di halaman frontend. Pada tahap ini kita akan menampilkan data yang bersumber dari server dan menampilkannya pada aplikasi angular. Update api.service.ts menjadi seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88663581-0b6e2c00-d106-11ea-8bdd-88b48db129df.png)
+
+Lalu kode tambahan yang penting, buka buku-alamat.component.ts lalu berikan code : 
+
+![image](https://user-images.githubusercontent.com/62318109/88663732-3ce6f780-d106-11ea-82dd-97ef0fb0ee55.png)
+
+6. Update buku-alamat.component.html menjadi seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88663839-63a52e00-d106-11ea-9ece-230ebbcf81eb.png)
+
+{{item.nama}}, {{item.kota}}, {{item.email}} berfungsi memanggil data yang dimaksud dari database untuk ditampilkan.
+
+Data pada database : 
+
+![image](https://user-images.githubusercontent.com/62318109/88663999-97805380-d106-11ea-9e3b-2664fe287085.png)
+
+Data yang tampil : 
+
+![image](https://user-images.githubusercontent.com/62318109/88664026-a2d37f00-d106-11ea-8ac4-6d858b6b3f34.png)
+
+7. Mengkonfigurasi tambah data baru. Buka kembali file api.service.ts, lalu tambahkan fungsi berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88664233-f776fa00-d106-11ea-8603-cef65a386aff.png)
+
+Buka tambah-alamat.component.ts lalu update menjadi seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88664339-242b1180-d107-11ea-8561-9fc46aec1501.png)
+
+Parameter data pada fungsi simpan() diperoleh dari trigger tombol yang terdapat pada tambah-alamat.component.html. Parameter data tersebut merupakan objek yang berisi data-data formulir yang diisi.
+
+8. Buka file tambah-alamat.component.html lalu update menjadi seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88664523-62c0cc00-d107-11ea-8be1-38f459bde729.png)
+
+code <input matInput  [(ngModel)]="data.nama"> terhubung dengan database yang dimaksud.
+
+9. Tambahkan modul Form pada app.module.ts, ini penting!
+
+![image](https://user-images.githubusercontent.com/62318109/88664673-9e5b9600-d107-11ea-9ece-96b6788df8b2.png)
+
+Tambahkan juga pada bagian imports:[...]
+
+10. Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data.
+
+
+7. 
+
+
+
 
 
 
