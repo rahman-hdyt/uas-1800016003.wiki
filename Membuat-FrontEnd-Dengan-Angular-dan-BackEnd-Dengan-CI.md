@@ -74,6 +74,74 @@ Tampilan ketika login berhasil :
 
 ![image](https://user-images.githubusercontent.com/62318109/88646062-fdf97780-d0ee-11ea-88b8-be1cc20c5f05.png)
 
+15. Selanjutnya membuat dialog penambahan alamat. Buka cmd, masuk ke dalam folder project lalu buat component tambah-alamat dengan perintah " ng generate c buku-alamat/tambah-alamat"
+Component akan dibuat didalam folder buku-alamat, karena tambah-alamat adalah bagian dari buku-alamat.
+
+![image](https://user-images.githubusercontent.com/62318109/88647900-b07e0a00-d0f0-11ea-9d41-3c3c775148e5.png)
+
+16. Berikan entryComponent pada app.module.ts, kemudian tambahkan compoonent tambah alamat.
+
+![image](https://user-images.githubusercontent.com/62318109/88648122-e0c5a880-d0f0-11ea-8204-9a03e469c6a7.png)
+
+17. Buka tambah-alamat.componetn.html lalu berikan view seperti berikut : 
+![image](https://user-images.githubusercontent.com/62318109/88648607-5c275a00-d0f1-11ea-88df-5a0528f67826.png)
+
+18. Tambahkan perintah untuk menampilkan dialog tambah-alamat. Buka buku-alamat.component.ts lalu tambahkan code : 
+
+![image](https://user-images.githubusercontent.com/62318109/88648919-a4467c80-d0f1-11ea-896e-98b7ced17d70.png)
+
+19. Tambahkan trigger tambah alamat pada button Tambah Alamat di buku-alamat.component.html : 
+
+![image](https://user-images.githubusercontent.com/62318109/88649181-db1c9280-d0f1-11ea-9244-7a28adca6795.png)
+
+Hasilnya : 
+
+![image](https://user-images.githubusercontent.com/62318109/88649280-eec7f900-d0f1-11ea-9bd8-ef8dcbc57ef5.png)
+
+
+20. Selanjutnya membuat dialog detail alamat. Buka cmd, masuk ke dalam folder project lalu buat component detail-alamat dengan perintah " ng generate c buku-alamat/detail-alamat".
+
+![image](https://user-images.githubusercontent.com/62318109/88649501-1d45d400-d0f2-11ea-9088-7e3ff366202a.png)
+
+21. Buka detail-alamat.component.html lalu buat view seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88649697-4d8d7280-d0f2-11ea-9e8d-219c1a09519b.png)
+
+22. Tambahkan komponen DetailAlamatComponent pada EntryComponents dalam file app.module.ts. (Lihat langkah serupa pada bagian sebelum ini). Tambahkan juga komponen DetailAlamatComponent pada buku-alamat.component.ts dan buat juga fungsi untuk membuka dialog seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88650008-8decf080-d0f2-11ea-857c-ec00c6d0a740.png)
+
+23. Kemudian panggil fungsi detailAlamat() melalui tombol DETAIL pada buku-alamat.component.html.
+
+![image](https://user-images.githubusercontent.com/62318109/88650233-bd9bf880-d0f2-11ea-81db-657f4f7a4634.png)
+
+Tambahkan dulu data sebagai contoh pada buku-alamat.component html. Lalu hasilnya sebagai berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88650659-1ff4f900-d0f3-11ea-982f-fcd033bb4d6b.png)
+
+24. Selanjutnya membuat dialog konfirmasi hapus. Buka cmd, masuk ke dalam folder project lalu buat component detail-alamat dengan perintah " ng generate c buku-alamat/dialog-konfirmasi".
+
+![image](https://user-images.githubusercontent.com/62318109/88650928-621e3a80-d0f3-11ea-8ee1-ef923b223601.png)
+
+25.  Tambahkan komponen DialogKomfirmasiComponent pada EntryComponents dalam file app.module.ts. (Lihat langkah serupa pada bagian sebelum ini). Import komponen DialogKonfirmasiComponent pada Buku-alamat.component.ts dan tambahkan fungsi untuk menampilkan dialog.
+
+![image](https://user-images.githubusercontent.com/62318109/88651193-9c87d780-d0f3-11ea-9326-3e5e47a706bb.png)
+
+26. Buka dialog-konfirmasi/dialog-konfirmasi.html, lalu buat view seperti berikut : 
+
+![image](https://user-images.githubusercontent.com/62318109/88651325-bfb28700-d0f3-11ea-95c6-540440469cb7.png)
+
+27. Tambahkan fungsi konfirmasi() pada dialog-konfirmasi/dialog-konfirmasi.ts untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+
+![image](https://user-images.githubusercontent.com/62318109/88651472-e244a000-d0f3-11ea-97b9-6bd812a49385.png)
+
+Kondisional if(result == 'true') pada tahap 4 adalah untuk mengeksekusi jika pengguna menyetujui konfirmasi penghapusan. Jika variabel result bernilai true maka hal itu berarti pengguna menyetujui penghapusan data. 
+
+Hasilnya : 
+
+![image](https://user-images.githubusercontent.com/62318109/88651602-07391300-d0f4-11ea-8363-cf30580880c7.png)
+
+
 # Membuat BackEnd
 
 
