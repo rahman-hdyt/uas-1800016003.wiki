@@ -7,7 +7,7 @@
 
 3. Buat halaman untuk crud nya yaitu buku-alamat. Masukkan perintah "ng g c buku-alamat". Kemudian buat juga modulenya, masukkan perintah "ng g module buku-alamat".
 
-![image](https://user-images.githubusercontent.com/62318109/88614834-ce307c80-d0ba-11ea-9dd0-bbe7b17aeb28.png)
+![image](https://user-images.githubusercontent.com/62318109/88624086-93394380-d0d0-11ea-8f43-33505b4fceaf.png)
 
 4. Buat halaman untuk form login, masukkan perintah "ng g c login".
 
@@ -19,7 +19,16 @@
 ![image](https://user-images.githubusercontent.com/62318109/88615969-2b2d3200-d0bd-11ea-9346-08e4cf0da52e.png)
 ![image](https://user-images.githubusercontent.com/62318109/88616020-4304b600-d0bd-11ea-849b-ea50497652b1.png)
 
-7. 
+7. Buka app.module.ts dan importkan material.ts sebagai penampung semua import material design.
+
+![image](https://user-images.githubusercontent.com/62318109/88624413-1fe40180-d0d1-11ea-80bc-9a2e8b49c168.png)
+![image](https://user-images.githubusercontent.com/62318109/88624447-2d998700-d0d1-11ea-9cde-76d0d8227821.png)
+
+8. Buka appp.component.html lalu tambahkan code ![image](https://user-images.githubusercontent.com/62318109/88624583-705b5f00-d0d1-11ea-8756-95c0fdf56112.png). 
+Fungsi nya adalah sarana untuk menampilkan halaman-halaman lain.
+
+9. 
+
  
 
 
